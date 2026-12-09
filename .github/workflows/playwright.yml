@@ -8,9 +8,6 @@ jobs:
   playwright:
     name: 'Playwright Tests'
     runs-on: ubuntu-latest
-    container:
-      image: mcr.microsoft.com/playwright/python:v1.55.0-noble
-      options: --user 1001
     steps:
       - uses: actions/checkout@v5
       - name: Set up Python
@@ -20,7 +17,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          # pin playwright to match the browsers shipped in the container image
-          python -m pip install -r requirements.txt playwright==1.55.0
+          python -m pip install -r requirements.txt
+      - name: Install Playwright browser
+        run: python -m playwright install --with-deps chromium
       - name: Run your tests
         run: python -m pytest
