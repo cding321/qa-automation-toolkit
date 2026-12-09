@@ -22,3 +22,14 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Run your tests
         run: python -m pytest
+      - name: Upload test report and failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-artifacts
+          path: |
+            myreport.html
+            screenshots/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 14
