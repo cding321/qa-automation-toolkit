@@ -1,3 +1,5 @@
+from datetime import date, timedelta
+
 from playwright.sync_api import Page, expect
 
 from pages.practice_page import PracticePage
@@ -47,8 +49,8 @@ def test_listbox(page:Page):
 
     color = page.get_by_label("Colors")
     color.select_option(label="Green")
-    # expect(color).to_have_value("green")
-    expect(color).to_have_value("yellow")
+    expect(color).to_have_value("green")
+    #expect(color).to_have_value("yellow")
     expect(color).not_to_have_value("red")
 
 def test_datepicker1(page:Page):
@@ -65,7 +67,10 @@ def test_datepicker2(page:Page):
     page.locator("#datepicker").click()
     page.get_by_title("Prev").click()
     page.locator("#ui-datepicker-div").get_by_text("1",exact=True).click()
-    expect(page.locator("#datepicker")).to_have_value("07/01/2026")
+    # clicking "Prev" once shows last month, so the expected value is the 1st of last month
+    last_month_end = date.today().replace(day=1) - timedelta(days=1)
+    expected_date = last_month_end.replace(day=1).strftime("%m/%d/%Y")
+    expect(page.locator("#datepicker")).to_have_value(expected_date)
 
 def test_link_popup(page:Page):
     page.goto("https://testautomationpractice.blogspot.com/")

@@ -1,5 +1,6 @@
 import base64
 import os
+import pytest
 from dotenv import load_dotenv
 from playwright.sync_api import Playwright
 
@@ -23,6 +24,7 @@ def test_basic_auth(playwright: Playwright):
     request_context.dispose()
 
 # Bearer Token Authentication
+@pytest.mark.skipif(not os.getenv("GITHUB_TOKEN"), reason="GITHUB_TOKEN not set")
 def test_bearer_token_auth_github_repos(playwright: Playwright):
     token = os.getenv("GITHUB_TOKEN")
 
@@ -42,6 +44,7 @@ def test_bearer_token_auth_github_repos(playwright: Playwright):
 
 
 # API Key Authentication - weatherAPI
+@pytest.mark.skipif(not os.getenv("OPENWEATHER_API_KEY"), reason="OPENWEATHER_API_KEY not set")
 def test_api_key_auth_openweather(playwright: Playwright):
     request_context = playwright.request.new_context()
 
